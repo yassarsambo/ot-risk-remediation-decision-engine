@@ -1,0 +1,195 @@
+{
+  "policy_version": "0.2.1",
+  "data_classification": "synthetic",
+  "results": [
+    {
+      "case_id": "gateway-A17-morning",
+      "policy_version": "0.2.1",
+      "triage_tier": "ASSESS_APPLICABILITY",
+      "investigation_summary": "Affected component not confirmed; verify applicability before operational remediation planning.",
+      "candidate_action": "GATHER_EVIDENCE_AND_ESCALATE",
+      "gates": [],
+      "reason_codes": [
+        "VULNERABILITY_APPLICABILITY_UNCONFIRMED",
+        "NO_OPERATIONAL_CHANGE_WITH_MISSING_FACTS",
+        "CHANGE_NOT_YET_AUTHORISED"
+      ],
+      "missing_evidence": [
+        "verify vulnerable component, version and asset applicability",
+        "verify actual network reachability or isolation",
+        "OT safety consequence assessment",
+        "OT availability consequence assessment",
+        "dated EPSS source value (if applicable)"
+      ],
+      "data_quality_warnings": [
+        "EPSS_NOT_PROVIDED_OR_UNKNOWN",
+        "THREAT_DATA_DATE_MISSING",
+        "EXPLOITATION_INTELLIGENCE_INCOMPLETE"
+      ],
+      "human_approvals_required": [
+        "OT asset owner",
+        "safety engineer",
+        "change manager"
+      ],
+      "confidence": "limited",
+      "confidence_meaning": "completeness of fictional inputs, NOT statistical correctness",
+      "source_data_classification": "synthetic",
+      "decision_generated_at": "simulation-only",
+      "asset_id": "GW-01",
+      "vuln_id": "A-17",
+      "input_signals": {
+        "severity_proxy_0_10": 5,
+        "epss_probability": null,
+        "kev": "unknown",
+        "active_exploitation_reported": "unknown",
+        "reachability": "unknown",
+        "reachability_verified": false,
+        "safety_consequence": "unknown",
+        "patch_ready_fields": {
+          "patch_available": "unknown",
+          "vendor_approved": "unknown",
+          "patch_tested": "unknown",
+          "maintenance_window_approved": "unknown",
+          "rollback_tested": "unknown"
+        },
+        "availability_consequence": "unknown",
+        "redundancy_verified": "unknown",
+        "availability_impact_review_approved": "unknown",
+        "downtime_contingency_approved": "unknown"
+      },
+      "operational_action_performed": false,
+      "control_assessment": {
+        "credited": [],
+        "not_credited": [],
+        "isolation_record_supported": false,
+        "caveat": "Credits only consistent assertions in synthetic inputs, not independently validated real controls."
+      }
+    },
+    {
+      "case_id": "gateway-A17-other",
+      "policy_version": "0.2.1",
+      "triage_tier": "ASSESS_APPLICABILITY",
+      "investigation_summary": "Affected component not confirmed; verify applicability before operational remediation planning.",
+      "candidate_action": "GATHER_EVIDENCE_AND_ESCALATE",
+      "gates": [],
+      "reason_codes": [
+        "VULNERABILITY_APPLICABILITY_UNCONFIRMED",
+        "NO_OPERATIONAL_CHANGE_WITH_MISSING_FACTS",
+        "CHANGE_NOT_YET_AUTHORISED"
+      ],
+      "missing_evidence": [
+        "verify vulnerable component, version and asset applicability",
+        "verify actual network reachability or isolation",
+        "OT safety consequence assessment",
+        "OT availability consequence assessment",
+        "dated EPSS source value (if applicable)"
+      ],
+      "data_quality_warnings": [
+        "EPSS_NOT_PROVIDED_OR_UNKNOWN",
+        "THREAT_DATA_DATE_MISSING",
+        "EXPLOITATION_INTELLIGENCE_INCOMPLETE"
+      ],
+      "human_approvals_required": [
+        "OT asset owner",
+        "safety engineer",
+        "change manager"
+      ],
+      "confidence": "limited",
+      "confidence_meaning": "completeness of fictional inputs, NOT statistical correctness",
+      "source_data_classification": "synthetic",
+      "decision_generated_at": "simulation-only",
+      "asset_id": "GW-01",
+      "vuln_id": "A-17",
+      "input_signals": {
+        "severity_proxy_0_10": 5,
+        "epss_probability": null,
+        "kev": "unknown",
+        "active_exploitation_reported": "unknown",
+        "reachability": "unknown",
+        "reachability_verified": false,
+        "safety_consequence": "unknown",
+        "patch_ready_fields": {
+          "patch_available": "unknown",
+          "vendor_approved": "unknown",
+          "patch_tested": "unknown",
+          "maintenance_window_approved": "unknown",
+          "rollback_tested": "unknown"
+        },
+        "availability_consequence": "unknown",
+        "redundancy_verified": "unknown",
+        "availability_impact_review_approved": "unknown",
+        "downtime_contingency_approved": "unknown"
+      },
+      "operational_action_performed": false,
+      "control_assessment": {
+        "credited": [],
+        "not_credited": [],
+        "isolation_record_supported": false,
+        "caveat": "Credits only consistent assertions in synthetic inputs, not independently validated real controls."
+      }
+    },
+    {
+      "case_id": "gateway-A17-matching",
+      "policy_version": "0.2.1",
+      "triage_tier": "ASSESS_APPLICABILITY",
+      "investigation_summary": "Affected component not confirmed; verify applicability before operational remediation planning.",
+      "candidate_action": "GATHER_EVIDENCE_AND_ESCALATE",
+      "gates": [],
+      "reason_codes": [
+        "VULNERABILITY_APPLICABILITY_UNCONFIRMED",
+        "NO_OPERATIONAL_CHANGE_WITH_MISSING_FACTS",
+        "CHANGE_NOT_YET_AUTHORISED"
+      ],
+      "missing_evidence": [
+        "verify vulnerable component, version and asset applicability",
+        "verify actual network reachability or isolation",
+        "OT safety consequence assessment",
+        "OT availability consequence assessment",
+        "dated EPSS source value (if applicable)"
+      ],
+      "data_quality_warnings": [
+        "EPSS_NOT_PROVIDED_OR_UNKNOWN",
+        "THREAT_DATA_DATE_MISSING",
+        "EXPLOITATION_INTELLIGENCE_INCOMPLETE"
+      ],
+      "human_approvals_required": [
+        "OT asset owner",
+        "safety engineer",
+        "change manager"
+      ],
+      "confidence": "limited",
+      "confidence_meaning": "completeness of fictional inputs, NOT statistical correctness",
+      "source_data_classification": "synthetic",
+      "decision_generated_at": "simulation-only",
+      "asset_id": "GW-01",
+      "vuln_id": "A-17",
+      "input_signals": {
+        "severity_proxy_0_10": 5,
+        "epss_probability": null,
+        "kev": "unknown",
+        "active_exploitation_reported": "unknown",
+        "reachability": "unknown",
+        "reachability_verified": false,
+        "safety_consequence": "unknown",
+        "patch_ready_fields": {
+          "patch_available": "unknown",
+          "vendor_approved": "unknown",
+          "patch_tested": "unknown",
+          "maintenance_window_approved": "unknown",
+          "rollback_tested": "unknown"
+        },
+        "availability_consequence": "unknown",
+        "redundancy_verified": "unknown",
+        "availability_impact_review_approved": "unknown",
+        "downtime_contingency_approved": "unknown"
+      },
+      "operational_action_performed": false,
+      "control_assessment": {
+        "credited": [],
+        "not_credited": [],
+        "isolation_record_supported": false,
+        "caveat": "Credits only consistent assertions in synthetic inputs, not independently validated real controls."
+      }
+    }
+  ]
+}

@@ -24,3 +24,8 @@ Thumbs.db
 config-OPNsense*.xml
 *.p12
 *.pfx
+
+# Local synthetic decision journals and SQLite sidecars
+*.db
+*.db-*
+*.sqlite*

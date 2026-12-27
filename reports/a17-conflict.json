@@ -1,0 +1,101 @@
+{
+  "policy_version": "0.3.0-gateway-dev.3",
+  "data_classification": "synthetic",
+  "results": [
+    {
+      "case_id": "gateway-A17-conflict",
+      "policy_version": "0.3.0-gateway-dev.3",
+      "triage_tier": "ASSESS_APPLICABILITY",
+      "investigation_summary": "Verified reports disagree on the installed firmware. Keep the case open for manual verification. No change is proposed.",
+      "candidate_action": "GATHER_EVIDENCE_AND_ESCALATE",
+      "gates": [
+        "MANUAL_FIRMWARE_VERIFICATION_REQUIRED"
+      ],
+      "reason_codes": [
+        "FIRMWARE_REPORT_CONFLICT",
+        "VULNERABILITY_APPLICABILITY_UNCONFIRMED",
+        "NO_OPERATIONAL_CHANGE_WITH_MISSING_FACTS",
+        "CHANGE_NOT_YET_AUTHORISED"
+      ],
+      "missing_evidence": [
+        "ask an OT engineer to verify the installed version and reconcile the reports",
+        "verify vulnerable component, version and asset applicability",
+        "verify actual network reachability or isolation",
+        "OT safety consequence assessment",
+        "OT availability consequence assessment",
+        "dated EPSS source value (if applicable)"
+      ],
+      "data_quality_warnings": [
+        "EPSS_NOT_PROVIDED_OR_UNKNOWN",
+        "THREAT_DATA_DATE_MISSING",
+        "EXPLOITATION_INTELLIGENCE_INCOMPLETE"
+      ],
+      "human_approvals_required": [
+        "OT asset owner",
+        "safety engineer",
+        "change manager"
+      ],
+      "confidence": "limited",
+      "confidence_meaning": "completeness of fictional inputs, NOT statistical correctness",
+      "source_data_classification": "synthetic",
+      "decision_generated_at": "simulation-only",
+      "asset_id": "GW-01",
+      "vuln_id": "A-17",
+      "input_signals": {
+        "severity_proxy_0_10": 5,
+        "epss_probability": null,
+        "kev": "unknown",
+        "active_exploitation_reported": "unknown",
+        "reachability": "unknown",
+        "reachability_verified": false,
+        "safety_consequence": "unknown",
+        "patch_ready_fields": {
+          "patch_available": "unknown",
+          "vendor_approved": "unknown",
+          "patch_tested": "unknown",
+          "maintenance_window_approved": "unknown",
+          "rollback_tested": "unknown"
+        },
+        "availability_consequence": "unknown",
+        "redundancy_verified": "unknown",
+        "availability_impact_review_approved": "unknown",
+        "downtime_contingency_approved": "unknown"
+      },
+      "operational_action_performed": false,
+      "control_assessment": {
+        "credited": [],
+        "not_credited": [],
+        "isolation_record_supported": false,
+        "caveat": "Credits only consistent assertions in synthetic inputs, not independently validated real controls."
+      },
+      "firmware_review": {
+        "supporting_records": [],
+        "as_of": "2026-11-25T12:00:00Z",
+        "model": "SIM-G",
+        "reports": [
+          {
+            "record_id": "R4",
+            "asset_id": "GW-01",
+            "model": "SIM-G",
+            "installed_version": "4.3",
+            "verified": true,
+            "observed_at": "2026-11-25T11:50:00Z",
+            "received_at": "2026-11-25T12:00:00Z"
+          },
+          {
+            "record_id": "R5",
+            "asset_id": "GW-01",
+            "model": "SIM-G",
+            "installed_version": "4.2",
+            "verified": true,
+            "observed_at": "2026-11-25T11:50:00Z",
+            "received_at": "2026-11-25T12:00:00Z"
+          }
+        ],
+        "notice_record_id": "R3",
+        "scope": "FIRMWARE_REPORT_CONFLICT",
+        "analyst_applicability": "unknown"
+      }
+    }
+  ]
+}

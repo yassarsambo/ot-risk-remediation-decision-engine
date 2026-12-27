@@ -1,0 +1,256 @@
+{
+  "cases": [
+    {
+      "case_id": "A17-noon",
+      "asset_id": "GW-01",
+      "asset_type": "gateway",
+      "vuln_id": "A-17",
+      "data_classification": "synthetic",
+      "recorded_at": "2026-11-25T12:00:00Z",
+      "notes": "Synthetic case 04. R4 confirms firmware 4.3 on GW-01, SIM-G. Restart could interrupt the receiver-level display. Firmware changes require asset owner approval. The numeric severity is a placeholder.",
+      "applicability": "unknown",
+      "severity_proxy_0_10": 5,
+      "epss_probability": null,
+      "threat_data_as_of": null,
+      "zone": "unknown",
+      "reachability": "unknown",
+      "reachability_verified": false,
+      "availability_consequence": "unknown",
+      "safety_consequence": "unknown",
+      "redundancy_verified": "unknown",
+      "compensating_controls": [],
+      "kev": "unknown",
+      "active_exploitation_reported": "unknown",
+      "patch_available": "unknown",
+      "vendor_approved": "unknown",
+      "patch_tested": "unknown",
+      "maintenance_window_approved": "unknown",
+      "rollback_tested": "unknown",
+      "change_authorised": false,
+      "firmware_evidence": {
+        "asset_model": "SIM-G",
+        "notice": {
+          "record_id": "R3",
+          "vuln_id": "A-17",
+          "model": "SIM-G",
+          "affected_versions": [
+            "4.2"
+          ],
+          "exhaustive": true,
+          "received_at": "2026-11-25T10:00:00Z"
+        },
+        "report": {
+          "record_id": "R4",
+          "asset_id": "GW-01",
+          "model": "SIM-G",
+          "installed_version": "4.3",
+          "verified": true,
+          "observed_at": "2026-11-25T11:50:00Z",
+          "received_at": "2026-11-25T12:00:00Z"
+        }
+      }
+    },
+    {
+      "case_id": "A17-unchanged",
+      "asset_id": "GW-01",
+      "asset_type": "gateway",
+      "vuln_id": "A-17",
+      "data_classification": "synthetic",
+      "recorded_at": "2026-11-25T14:00:00Z",
+      "notes": "Synthetic case 04. R4 confirms firmware 4.3 on GW-01, SIM-G. Restart could interrupt the receiver-level display. Firmware changes require asset owner approval. The numeric severity is a placeholder.",
+      "applicability": "unknown",
+      "severity_proxy_0_10": 5,
+      "epss_probability": null,
+      "threat_data_as_of": null,
+      "zone": "unknown",
+      "reachability": "unknown",
+      "reachability_verified": false,
+      "availability_consequence": "unknown",
+      "safety_consequence": "unknown",
+      "redundancy_verified": "unknown",
+      "compensating_controls": [],
+      "kev": "unknown",
+      "active_exploitation_reported": "unknown",
+      "patch_available": "unknown",
+      "vendor_approved": "unknown",
+      "patch_tested": "unknown",
+      "maintenance_window_approved": "unknown",
+      "rollback_tested": "unknown",
+      "change_authorised": false,
+      "firmware_evidence": {
+        "asset_model": "SIM-G",
+        "notice": {
+          "record_id": "R3",
+          "vuln_id": "A-17",
+          "model": "SIM-G",
+          "affected_versions": [
+            "4.2"
+          ],
+          "exhaustive": true,
+          "received_at": "2026-11-25T10:00:00Z"
+        },
+        "report": {
+          "record_id": "R4",
+          "asset_id": "GW-01",
+          "model": "SIM-G",
+          "installed_version": "4.3",
+          "verified": true,
+          "observed_at": "2026-11-25T11:50:00Z",
+          "received_at": "2026-11-25T12:00:00Z"
+        }
+      }
+    },
+    {
+      "case_id": "A17-reissued",
+      "asset_id": "GW-01",
+      "asset_type": "gateway",
+      "vuln_id": "A-17",
+      "data_classification": "synthetic",
+      "recorded_at": "2026-11-25T14:00:00Z",
+      "notes": "Synthetic case 04. R4 confirms firmware 4.3 on GW-01, SIM-G. Restart could interrupt the receiver-level display. Firmware changes require asset owner approval. The numeric severity is a placeholder.",
+      "applicability": "unknown",
+      "severity_proxy_0_10": 5,
+      "epss_probability": null,
+      "threat_data_as_of": null,
+      "zone": "unknown",
+      "reachability": "unknown",
+      "reachability_verified": false,
+      "availability_consequence": "unknown",
+      "safety_consequence": "unknown",
+      "redundancy_verified": "unknown",
+      "compensating_controls": [],
+      "kev": "unknown",
+      "active_exploitation_reported": "unknown",
+      "patch_available": "unknown",
+      "vendor_approved": "unknown",
+      "patch_tested": "unknown",
+      "maintenance_window_approved": "unknown",
+      "rollback_tested": "unknown",
+      "change_authorised": false,
+      "firmware_evidence": {
+        "asset_model": "SIM-G",
+        "notice": {
+          "record_id": "R6",
+          "vuln_id": "A-17",
+          "model": "SIM-G",
+          "affected_versions": [
+            "4.2"
+          ],
+          "exhaustive": true,
+          "received_at": "2026-11-25T14:00:00Z"
+        },
+        "report": {
+          "record_id": "R4",
+          "asset_id": "GW-01",
+          "model": "SIM-G",
+          "installed_version": "4.3",
+          "verified": true,
+          "observed_at": "2026-11-25T11:50:00Z",
+          "received_at": "2026-11-25T12:00:00Z"
+        }
+      }
+    },
+    {
+      "case_id": "A17-revised",
+      "asset_id": "GW-01",
+      "asset_type": "gateway",
+      "vuln_id": "A-17",
+      "data_classification": "synthetic",
+      "recorded_at": "2026-11-25T14:00:00Z",
+      "notes": "Synthetic case 04. R4 confirms firmware 4.3 on GW-01, SIM-G. Restart could interrupt the receiver-level display. Firmware changes require asset owner approval. The numeric severity is a placeholder.",
+      "applicability": "unknown",
+      "severity_proxy_0_10": 5,
+      "epss_probability": null,
+      "threat_data_as_of": null,
+      "zone": "unknown",
+      "reachability": "unknown",
+      "reachability_verified": false,
+      "availability_consequence": "unknown",
+      "safety_consequence": "unknown",
+      "redundancy_verified": "unknown",
+      "compensating_controls": [],
+      "kev": "unknown",
+      "active_exploitation_reported": "unknown",
+      "patch_available": "unknown",
+      "vendor_approved": "unknown",
+      "patch_tested": "unknown",
+      "maintenance_window_approved": "unknown",
+      "rollback_tested": "unknown",
+      "change_authorised": false,
+      "firmware_evidence": {
+        "asset_model": "SIM-G",
+        "notice": {
+          "record_id": "R6",
+          "vuln_id": "A-17",
+          "model": "SIM-G",
+          "affected_versions": [
+            "4.2",
+            "4.3"
+          ],
+          "exhaustive": true,
+          "received_at": "2026-11-25T14:00:00Z"
+        },
+        "report": {
+          "record_id": "R4",
+          "asset_id": "GW-01",
+          "model": "SIM-G",
+          "installed_version": "4.3",
+          "verified": true,
+          "observed_at": "2026-11-25T11:50:00Z",
+          "received_at": "2026-11-25T12:00:00Z"
+        }
+      }
+    },
+    {
+      "case_id": "A17-early-replacement",
+      "asset_id": "GW-01",
+      "asset_type": "gateway",
+      "vuln_id": "A-17",
+      "data_classification": "synthetic",
+      "recorded_at": "2026-11-25T13:59:59Z",
+      "notes": "Synthetic case 04. R4 confirms firmware 4.3 on GW-01, SIM-G. Restart could interrupt the receiver-level display. Firmware changes require asset owner approval. The numeric severity is a placeholder.",
+      "applicability": "unknown",
+      "severity_proxy_0_10": 5,
+      "epss_probability": null,
+      "threat_data_as_of": null,
+      "zone": "unknown",
+      "reachability": "unknown",
+      "reachability_verified": false,
+      "availability_consequence": "unknown",
+      "safety_consequence": "unknown",
+      "redundancy_verified": "unknown",
+      "compensating_controls": [],
+      "kev": "unknown",
+      "active_exploitation_reported": "unknown",
+      "patch_available": "unknown",
+      "vendor_approved": "unknown",
+      "patch_tested": "unknown",
+      "maintenance_window_approved": "unknown",
+      "rollback_tested": "unknown",
+      "change_authorised": false,
+      "firmware_evidence": {
+        "asset_model": "SIM-G",
+        "notice": {
+          "record_id": "R6",
+          "vuln_id": "A-17",
+          "model": "SIM-G",
+          "affected_versions": [
+            "4.2",
+            "4.3"
+          ],
+          "exhaustive": true,
+          "received_at": "2026-11-25T14:00:00Z"
+        },
+        "report": {
+          "record_id": "R4",
+          "asset_id": "GW-01",
+          "model": "SIM-G",
+          "installed_version": "4.3",
+          "verified": true,
+          "observed_at": "2026-11-25T11:50:00Z",
+          "received_at": "2026-11-25T12:00:00Z"
+        }
+      }
+    }
+  ]
+}

@@ -7,6 +7,10 @@ OT-RRDE is an explainable Python prototype exploring how to **separate vulnerabi
 
 > **Safety boundary:** This is not validated operational decision software. It does not scan OT networks, connect to industrial equipment, deploy patches, modify firewalls, or authorise changes. Recommendations are illustrative and require qualified site-specific engineering and change approval.
 
+## Gateway research example
+
+[Case 04](docs/gateway-a17-revision.md) follows a supplier notice that changes after a gateway assessment. The optional development policy checks which evidence had arrived at each decision time. It also records the source IDs behind the result. The case uses fictional data and includes a local SQLite journal for replay.
+
 ## What's new in v0.2.1
 
 **Control evidence and evaluation benchmark:** v0.2.1 adds optional control type, attack-path relevance and evidence date fields to fictional control records. A control is only credited as an *internally consistent synthetic evidence assertion* when its status, relevance, type and date meet a transparent **90-day research heuristic**. This is **not** independent verification of control effectiveness.

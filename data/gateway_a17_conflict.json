@@ -1,0 +1,65 @@
+{
+  "cases": [
+    {
+      "case_id": "gateway-A17-conflict",
+      "asset_id": "GW-01",
+      "asset_type": "gateway",
+      "vuln_id": "A-17",
+      "data_classification": "synthetic",
+      "recorded_at": "2026-11-25T12:00:00Z",
+      "notes": "R1: Register lists GW-01 firmware 4.2. R2: A GW-01 work order lists 4.3. Completion is blank. R3: Supplier notice A-17 lists only 4.2 for GW-01's model. Restarting GW-01 could interrupt the receiver-level display. Firmware changes require asset owner approval. R4 and R5 both name GW-01 and report different versions at 11:50. Both were received at noon.",
+      "applicability": "unknown",
+      "severity_proxy_0_10": 5,
+      "epss_probability": null,
+      "threat_data_as_of": null,
+      "zone": "unknown",
+      "reachability": "unknown",
+      "reachability_verified": false,
+      "availability_consequence": "unknown",
+      "safety_consequence": "unknown",
+      "redundancy_verified": "unknown",
+      "compensating_controls": [],
+      "kev": "unknown",
+      "active_exploitation_reported": "unknown",
+      "patch_available": "unknown",
+      "vendor_approved": "unknown",
+      "patch_tested": "unknown",
+      "maintenance_window_approved": "unknown",
+      "rollback_tested": "unknown",
+      "change_authorised": false,
+      "firmware_evidence": {
+        "asset_model": "SIM-G",
+        "notice": {
+          "record_id": "R3",
+          "vuln_id": "A-17",
+          "model": "SIM-G",
+          "affected_versions": [
+            "4.2"
+          ],
+          "exhaustive": true,
+          "received_at": "2026-11-25T10:00:00Z"
+        },
+        "reports": [
+          {
+            "record_id": "R4",
+            "asset_id": "GW-01",
+            "model": "SIM-G",
+            "installed_version": "4.3",
+            "verified": true,
+            "observed_at": "2026-11-25T11:50:00Z",
+            "received_at": "2026-11-25T12:00:00Z"
+          },
+          {
+            "record_id": "R5",
+            "asset_id": "GW-01",
+            "model": "SIM-G",
+            "installed_version": "4.2",
+            "verified": true,
+            "observed_at": "2026-11-25T11:50:00Z",
+            "received_at": "2026-11-25T12:00:00Z"
+          }
+        ]
+      }
+    }
+  ]
+}
