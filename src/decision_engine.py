@@ -1,5 +1,5 @@
 """Deterministic, human-reviewed OT remediation decision-support policy."""
-from .validator import validate_case
+from .validator import InputError, evidence_time, firmware_reports, notices_as_of, validate_case
 
 READY_FIELDS = ("patch_available", "vendor_approved", "patch_tested", "maintenance_window_approved", "rollback_tested")
 FIELD_REASON = {
@@ -92,6 +92,72 @@ def _review_controls(case, policy):
     }
 
 
+def _review_firmware(case):
+    """Compare exact versions available for this asset at the decision time."""
+    evidence = case["firmware_evidence"]
+    cutoff = evidence_time(case["recorded_at"])
+    review = {"supporting_records": [], "as_of": case["recorded_at"]}
+    if "notices" in evidence:
+        history = notices_as_of(evidence, cutoff)
+        review["notice_history"] = [
+            {key: n[key] for key in ("record_id", "received_at", "supersedes") if key in n}
+            for n in history
+        ]
+        notice = history[-1] if history else None
+    else:
+        notice = evidence["notice"]
+    notice_available = notice is not None and evidence_time(notice["received_at"]) <= cutoff
+    model = evidence["asset_model"]
+    reports = [r for r in firmware_reports(evidence) if evidence_time(r["received_at"]) <= cutoff]
+    same_asset = [r for r in reports if r["asset_id"] == case["asset_id"]]
+    same_model = [r for r in same_asset if r["model"] == model]
+    verified = sorted((r for r in same_model if r["verified"]), key=lambda r: r["record_id"])
+    known_asset = case["asset_id"].lower() != "unknown"
+    known_model = model.lower() != "unknown"
+    # Conflicting observations are grounds for review independently of notice scope.
+    if known_asset and known_model and len(verified) > 1:
+        review.update(model=model, reports=[r.copy() for r in verified])
+        if notice_available and notice["vuln_id"] == case["vuln_id"] and notice["model"] == model:
+            review["notice_record_id"] = notice["record_id"]
+        if len({r["installed_version"] for r in verified}) > 1:
+            return review, "FIRMWARE_REPORT_CONFLICT"
+    if not notice_available:
+        return review, "NOTICE_UNAVAILABLE"
+    if not reports:
+        return review, "FIRMWARE_REPORT_UNAVAILABLE"
+    if not known_asset or not same_asset:
+        return review, "REPORT_ASSET_MISMATCH"
+    if case["vuln_id"].lower() == "unknown" or notice["vuln_id"] != case["vuln_id"]:
+        return review, "NOTICE_ID_MISMATCH"
+    if not known_model or model != notice["model"] or not same_model:
+        return review, "MODEL_MATCH_UNCONFIRMED"
+    if not verified:
+        return review, "FIRMWARE_REPORT_UNVERIFIED"
+    version = verified[0]["installed_version"]
+    listed = version in notice["affected_versions"]
+    if not listed:
+        if not notice["exhaustive"]:
+            return review, "NOTICE_SCOPE_INCOMPLETE"
+        if case["applicability"] != "unknown":
+            return review, "ANALYST_ASSESSMENT_CONFLICT"
+    review.update(supporting_records=[notice["record_id"]] + [r["record_id"] for r in verified],
+                  model=model, installed_version=version)
+    latest = max(verified, key=lambda r: evidence_time(r["observed_at"]))
+    review["observation_age_seconds"] = int((cutoff - evidence_time(latest["observed_at"])).total_seconds())
+    confirmation = evidence.get("confirmation")
+    if listed and case["applicability"] == "confirmed" and confirmation:
+        received = evidence_time(confirmation["received_at"])
+        if (notice["record_id"] == confirmation["notice_record_id"]
+                and evidence_time(notice["received_at"]) <= received <= cutoff
+                and any(r["record_id"] == confirmation["report_record_id"]
+                        and evidence_time(r["received_at"]) <= received for r in verified)):
+            review["confirmation_record_id"] = confirmation["record_id"]
+            review["confirmation"] = confirmation.copy()
+    if len(verified) == 1:
+        review.update(observed_at=verified[0]["observed_at"], received_at=verified[0]["received_at"])
+    return review, "VERSION_LISTED_IN_NOTICE" if listed else "VERSION_OUTSIDE_NOTICE_SCOPE"
+
+
 def decide(case, policy):
     warnings = validate_case(case)
     reasons, missing, gates = [], [], []
@@ -127,7 +193,33 @@ def decide(case, policy):
                        case["reachability"] == "unknown" or
                        not case["reachability_verified"] or
                        isolated_claim_unsubstantiated)
-    if case["applicability"] != "confirmed":
+    firmware_review = finding = None
+    if policy.get("firmware_review_enabled"):
+        if "firmware_evidence" in case:
+            firmware_review, finding = _review_firmware(case)
+        else:
+            finding = "FIRMWARE_EVIDENCE_MISSING"
+            firmware_review = {"supporting_records": [], "as_of": case["recorded_at"]}
+            missing.append("provide a supplier notice and verified firmware report")
+        reasons.append(finding)
+        firmware_review.update(scope=finding, analyst_applicability=case["applicability"])
+        if (finding == "VERSION_LISTED_IN_NOTICE" and case["applicability"] == "confirmed"
+                and "confirmation_record_id" not in firmware_review):
+            reasons.append("FIRMWARE_CONFIRMATION_REQUIRED")
+            missing.append("link the analyst confirmation to the active notice and a verified report")
+    elif "confirmation" in case.get("firmware_evidence", {}):
+        raise InputError("firmware confirmation requires a policy with firmware review enabled")
+    elif "notices" in case.get("firmware_evidence", {}):
+        raise InputError("notice histories require a policy with firmware review enabled")
+    elif "reports" in case.get("firmware_evidence", {}):
+        raise InputError("firmware reports require a policy with firmware review enabled")
+    if finding == "FIRMWARE_REPORT_CONFLICT":
+        gates.append("MANUAL_FIRMWARE_VERIFICATION_REQUIRED")
+        missing.append("ask an OT engineer to verify the installed version and reconcile the reports")
+    if finding == "VERSION_OUTSIDE_NOTICE_SCOPE":
+        tier = "OUTSIDE_NOTICE_SCOPE"
+    elif case["applicability"] != "confirmed" or (
+            firmware_review is not None and "confirmation_record_id" not in firmware_review):
         tier = "ASSESS_APPLICABILITY"
         reasons.append("VULNERABILITY_APPLICABILITY_UNCONFIRMED")
         missing.append("verify vulnerable component, version and asset applicability")
@@ -164,22 +256,29 @@ def decide(case, policy):
         reasons.append("CONFIRMED_EXPLOITATION_INDICATOR_IN_SYNTHETIC_INPUT")
         if tier in ("ASSESS_APPLICABILITY", "NEEDS_CONTEXT_REVIEW"):
             reasons.append("URGENT_EXPERT_TRIAGE_FLAG_DESPITE_UNRESOLVED_CASE")
-    if not case["reachability_verified"]:
-        missing.append("verify actual network reachability or isolation")
-    if case["safety_consequence"] == "unknown":
-        missing.append("OT safety consequence assessment")
-    if case["availability_consequence"] == "unknown":
-        missing.append("OT availability consequence assessment")
-    if case["epss_probability"] is None:
-        missing.append("dated EPSS source value (if applicable)")
-    if tier in ("ASSESS_APPLICABILITY", "NEEDS_CONTEXT_REVIEW"):
+    if tier != "OUTSIDE_NOTICE_SCOPE":
+        if not case["reachability_verified"]:
+            missing.append("verify actual network reachability or isolation")
+        if case["safety_consequence"] == "unknown":
+            missing.append("OT safety consequence assessment")
+        if case["availability_consequence"] == "unknown":
+            missing.append("OT availability consequence assessment")
+        if case["epss_probability"] is None:
+            missing.append("dated EPSS source value (if applicable)")
+    if tier == "OUTSIDE_NOTICE_SCOPE":
+        action = "REVIEW_SCOPE_FINDING"
+    elif tier in ("ASSESS_APPLICABILITY", "NEEDS_CONTEXT_REVIEW"):
         action = "GATHER_EVIDENCE_AND_ESCALATE"
         reasons.append("NO_OPERATIONAL_CHANGE_WITH_MISSING_FACTS")
-    elif all(case.get(k) is True for k in READY_FIELDS) and availability_ready:
+    elif (all(case.get(k) is True for k in READY_FIELDS) and availability_ready
+          and (firmware_review is None or case["change_authorised"])):
         action = "PROPOSE_PATCH_IN_APPROVED_WINDOW"
         reasons.append("ALL_PATCH_READINESS_GATES_SUPPORTED_IN_SYNTHETIC_RECORD")
     else:
         action = "PLAN_CONTROLLED_MITIGATION_AND_PATCH_REVIEW"
+        if firmware_review is not None and not case["change_authorised"]:
+            gates.append("CHANGE_AUTHORISATION_REQUIRED")
+            missing.append("obtain recorded change authorisation")
         if not availability_ready:
             reasons.append("AVAILABILITY_ASSURANCE_BLOCKS_PATCH_PROPOSAL")
         for k in READY_FIELDS:
@@ -202,7 +301,7 @@ def decide(case, policy):
     confidence = "limited" if warnings or tier in ("ASSESS_APPLICABILITY", "NEEDS_CONTEXT_REVIEW") else "moderate"
     outcome = {
         "case_id": case["case_id"], "policy_version": policy["policy_version"],
-        "triage_tier": tier, "investigation_summary": _summary(tier, case, exploited),
+        "triage_tier": tier, "investigation_summary": _summary(tier, finding),
         "candidate_action": action, "gates": gates, "reason_codes": reasons,
         "missing_evidence": missing, "data_quality_warnings": warnings,
         "human_approvals_required": approvals, "confidence": confidence,
@@ -226,10 +325,20 @@ def decide(case, policy):
         })
     if control_review is not None:
         outcome["control_assessment"] = control_review
+    if firmware_review:
+        outcome["firmware_review"] = firmware_review
     return outcome
 
 
-def _summary(tier, case, exploited):
+def _summary(tier, finding):
+    if finding == "FIRMWARE_REPORT_CONFLICT":
+        return ("Verified reports disagree on the installed firmware. Keep the case open "
+                "for manual verification. No change is proposed.")
+    if finding == "VERSION_LISTED_IN_NOTICE" and tier == "ASSESS_APPLICABILITY":
+        return ("The notice lists the last verified firmware version. "
+                "Check the current installation and confirm applicability before planning a change.")
+    if tier == "OUTSIDE_NOTICE_SCOPE":
+        return "Verified version falls outside this notice. Review the finding. No change is proposed."
     if tier == "ASSESS_APPLICABILITY":
         return "Affected component not confirmed; verify applicability before operational remediation planning."
     if tier == "NEEDS_CONTEXT_REVIEW":

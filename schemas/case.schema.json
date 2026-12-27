@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "OT-RRDE synthetic case (v0.1–v0.2.1 optional fields)",
+  "title": "OT-RRDE synthetic case with optional gateway research evidence",
   "type": "object",
   "properties": {
     "zone": {
@@ -221,6 +221,9 @@
         false,
         "unknown"
       ]
+    },
+    "firmware_evidence": {
+      "$ref": "#/$defs/firmware"
     }
   },
   "required": [
@@ -252,5 +255,133 @@
     "zone"
   ],
   "additionalProperties": false,
-  "description": "Reference schema for fictional data; optional v0.2.1 control evidence fields. Python validator is the runtime authority; schema is informational."
+  "description": "Reference schema for fictional data; optional v0.2.1 control evidence fields. Python validator is the runtime authority; schema is informational.",
+  "$defs": {
+    "label": {
+      "type": "string",
+      "pattern": "^\\S(.*\\S)?$"
+    },
+    "stamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-5][0-9])$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "firmware": {
+      "type": "object",
+      "additionalProperties": false,
+      "not": { "required": ["report", "reports"] },
+      "required": ["asset_model"],
+      "oneOf": [{ "required": ["notice"] }, { "required": ["notices"] }],
+      "properties": {
+        "asset_model": {
+          "$ref": "#/$defs/label"
+        },
+        "notice": {
+          "$ref": "#/$defs/notice",
+          "not": { "required": ["supersedes"] }
+        },
+        "confirmation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["record_id", "notice_record_id", "report_record_id", "received_at"],
+          "properties": {
+            "record_id": { "$ref": "#/$defs/label" },
+            "notice_record_id": { "$ref": "#/$defs/label" },
+            "report_record_id": { "$ref": "#/$defs/label" },
+            "received_at": { "$ref": "#/$defs/stamp" }
+          }
+        },
+        "notices": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/notice" }
+        },
+        "report": {
+          "$ref": "#/$defs/report"
+        },
+        "reports": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/report" }
+        }
+      }
+    },
+    "notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "vuln_id",
+        "model",
+        "received_at",
+        "affected_versions",
+        "exhaustive"
+      ],
+      "properties": {
+        "record_id": {
+          "$ref": "#/$defs/label"
+        },
+        "vuln_id": {
+          "$ref": "#/$defs/label"
+        },
+        "model": {
+          "$ref": "#/$defs/label"
+        },
+        "received_at": {
+          "$ref": "#/$defs/stamp"
+        },
+        "supersedes": { "$ref": "#/$defs/label" },
+        "affected_versions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/version"
+          }
+        },
+        "exhaustive": {
+          "type": "boolean"
+        }
+      }
+    },
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "asset_id",
+        "model",
+        "installed_version",
+        "observed_at",
+        "received_at",
+        "verified"
+      ],
+      "properties": {
+        "record_id": {
+          "$ref": "#/$defs/label"
+        },
+        "asset_id": {
+          "$ref": "#/$defs/label"
+        },
+        "model": {
+          "$ref": "#/$defs/label"
+        },
+        "installed_version": {
+          "$ref": "#/$defs/version"
+        },
+        "observed_at": {
+          "$ref": "#/$defs/stamp"
+        },
+        "received_at": {
+          "$ref": "#/$defs/stamp"
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
 }
